@@ -1,0 +1,52 @@
+<UserControl x:Class="JoinCalculus.Visualizer.WaitForManyDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="800">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="210" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock FontSize="22" FontWeight="SemiBold" Text="Wait for two signals" />
+            <TextBlock Margin="0,4,0,0"
+                       TextWrapping="Wrap"
+                       Text="Signal messages are asynchronous and queue immediately. A blocked Wait call is released after two Signal messages match." />
+            <Border Margin="0,10,0,0" Padding="10" Background="#EEF4FF" BorderBrush="#A7BFE3" BorderThickness="1">
+                <TextBlock FontFamily="Consolas" FontSize="14" Text="Chord: (wait &amp; 2 * signal).Do(() =&gt; { });" />
+            </Border>
+        </StackPanel>
+
+        <DockPanel Grid.Row="1" Margin="0,10">
+            <Button x:Name="SignalButton" MinWidth="100" Click="SignalButton_Click" Content="Signal" />
+            <Button x:Name="WaitButton" MinWidth="100" Margin="6,0,0,0" Click="WaitButton_Click" Content="Wait" />
+            <Button x:Name="RunButton" MinWidth="170" Margin="12,0,0,0" Click="RunButton_Click" Content="Run source example" />
+            <Button x:Name="ResetButton" MinWidth="80" Margin="6,0,0,0" Click="ResetButton_Click" Content="Reset" />
+            <TextBlock x:Name="StatusText" Margin="16,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" Text="Ready" />
+        </DockPanel>
+
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <GroupBox Grid.Column="0" Margin="0,0,5,0" Header="Signals queued">
+                <ListBox x:Name="SignalList" />
+            </GroupBox>
+            <GroupBox Grid.Column="1" Margin="5,0" Header="Wait calls blocked">
+                <ListBox x:Name="WaitList" />
+            </GroupBox>
+            <GroupBox Grid.Column="2" Margin="5,0,0,0" Header="Completed waits">
+                <ListBox x:Name="MatchList" />
+            </GroupBox>
+        </Grid>
+
+        <GroupBox Grid.Row="3" Header="Event log">
+            <ListBox x:Name="EventList" FontFamily="Consolas" />
+        </GroupBox>
+    </Grid>
+</UserControl>

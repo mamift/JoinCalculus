@@ -1,0 +1,47 @@
+<UserControl x:Class="JoinCalculus.Visualizer.JoinManyDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="800">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="210" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock FontSize="22" FontWeight="SemiBold" Text="Join three callers" />
+            <TextBlock Margin="0,4,0,0"
+                       TextWrapping="Wrap"
+                       Text="Each Join call blocks until three callers are present. The one chord match releases the whole group." />
+            <Border Margin="0,10,0,0" Padding="10" Background="#EEF4FF" BorderBrush="#A7BFE3" BorderThickness="1">
+                <TextBlock FontFamily="Consolas" FontSize="14" Text="Chord: (3 * join).Do(() =&gt; { });" />
+            </Border>
+        </StackPanel>
+
+        <DockPanel Grid.Row="1" Margin="0,10">
+            <Button x:Name="JoinButton" MinWidth="120" Click="JoinButton_Click" Content="Add Join caller" />
+            <Button x:Name="RunButton" MinWidth="170" Margin="6,0,0,0" Click="RunButton_Click" Content="Run source example" />
+            <Button x:Name="ResetButton" MinWidth="80" Margin="6,0,0,0" Click="ResetButton_Click" Content="Reset" />
+            <TextBlock x:Name="StatusText" Margin="16,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" Text="Ready" />
+        </DockPanel>
+
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <GroupBox Grid.Column="0" Margin="0,0,5,0" Header="Callers waiting at the barrier">
+                <ListBox x:Name="PendingList" />
+            </GroupBox>
+            <GroupBox Grid.Column="1" Margin="5,0,0,0" Header="Released groups">
+                <ListBox x:Name="MatchList" />
+            </GroupBox>
+        </Grid>
+
+        <GroupBox Grid.Row="3" Header="Event log">
+            <ListBox x:Name="EventList" FontFamily="Consolas" />
+        </GroupBox>
+    </Grid>
+</UserControl>

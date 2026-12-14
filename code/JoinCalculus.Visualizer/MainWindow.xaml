@@ -15,6 +15,18 @@
             <TabItem Header="2 - AsyncBufferDetailed">
                 <local:AsyncBufferDemoView Scenario="Detailed" />
             </TabItem>
+            <TabItem Header="3 - JoinMany">
+                <local:JoinManyDemoView />
+            </TabItem>
+            <TabItem Header="4 - WaitForMany">
+                <local:WaitForManyDemoView />
+            </TabItem>
+            <TabItem Header="5 - ReaderWriterLock">
+                <local:ReaderWriterDemoView Fair="False" />
+            </TabItem>
+            <TabItem Header="6 - FairReaderWriterLock">
+                <local:ReaderWriterDemoView Fair="True" />
+            </TabItem>
         </TabControl>
     </Grid>
 </Window>
